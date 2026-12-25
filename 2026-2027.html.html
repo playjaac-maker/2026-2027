@@ -4,61 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestra Navidad Juntos ✨</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Tipografías románticas y elegantes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
-    
+
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'script': ['"Dancing Script"', 'cursive'],
-                        'serif': ['"Playfair Display"', 'serif'],
-                        'sans': ['"Montserrat"', 'sans-serif'],
-                    },
-                    colors: {
-                        'night-deep': '#090d1a',
-                        'velvet-red': '#4a121f',
-                        'warm-gold': '#f3d08a',
-                        'soft-rose': '#f8c8dc',
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'heartbeat': 'heartbeat 1.8s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'script': ['"Dancing Script"', 'cursive'],
+                            'serif': ['"Playfair Display"', 'serif'],
+                            'sans': ['"Montserrat"', 'sans-serif'],
                         },
-                        heartbeat: {
-                            '0%, 100%': { transform: 'scale(1)' },
-                            '15%': { transform: 'scale(1.18)' },
-                            '30%': { transform: 'scale(1)' },
-                            '45%': { transform: 'scale(1.12)' },
-                            '60%': { transform: 'scale(1)' },
+                        colors: {
+                            'night-deep': '#090d1a',
+                            'velvet-red': '#4a121f',
+                            'warm-gold': '#f3d08a',
+                            'soft-rose': '#f8c8dc',
+                        },
+                        animation: {
+                            'float': 'float 6s ease-in-out infinite',
+                            'heartbeat': 'heartbeat 1.8s ease-in-out infinite',
+                        },
+                        keyframes: {
+                            float: {
+                                '0%, 100%': { transform: 'translateY(0px)' },
+                                '50%': { transform: 'translateY(-10px)' },
+                            },
+                            heartbeat: {
+                                '0%, 100%': { transform: 'scale(1)' },
+                                '15%': { transform: 'scale(1.18)' },
+                                '30%': { transform: 'scale(1)' },
+                                '45%': { transform: 'scale(1.12)' },
+                                '60%': { transform: 'scale(1)' },
+                            }
                         }
                     }
                 }
-            }
+            };
         }
     </script>
 
     <style>
-        /* Fondo degradado invernal romántico */
+        .is-hidden { display: none !important; }
+        .is-faded { opacity: 0 !important; pointer-events: none; }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
         body {
             background: radial-gradient(circle at 50% 20%, #2a1529 0%, #12172d 55%, #070a14 100%);
             min-height: 100vh;
-            overflow-x: hidden;
             color: #fff8f0;
+            font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+            transition: background 1.6s ease;
         }
 
-        /* Tarjeta estilo Glassmorphism cálido */
+        body.sparkle-mode {
+            background: radial-gradient(circle at 50% 25%, #3b1d2a 0%, #19152e 52%, #080914 100%);
+        }
+
         .glass-card {
             background: rgba(255, 245, 238, 0.06);
             backdrop-filter: blur(16px);
@@ -79,86 +90,511 @@
             border-color: rgba(243, 208, 138, 0.55);
         }
 
-        /* Brillo dorado sutil en textos */
         .gold-glow {
             text-shadow: 0 0 20px rgba(243, 208, 138, 0.45);
         }
+
+        .enter-btn {
+            background: rgba(255, 245, 238, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(243, 208, 138, 0.55);
+            box-shadow: 0 0 30px rgba(243, 208, 138, 0.25), inset 0 0 15px rgba(243, 208, 138, 0.1);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            color: #f3d08a;
+        }
+
+        .enter-btn:hover {
+            background: rgba(243, 208, 138, 0.2);
+            border-color: #f3d08a;
+            box-shadow: 0 0 45px rgba(243, 208, 138, 0.5), inset 0 0 20px rgba(243, 208, 138, 0.2);
+            transform: scale(1.06);
+        }
+
+        .ribbon-fullbleed {
+            position: relative;
+            width: 100%;
+            min-height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .ribbon-overlay {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            z-index: 20;
+            perspective: 1100px;
+        }
+
+        .gift-stage {
+            position: relative;
+            width: 280px;
+            height: 235px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            animation: giftIdleFloat 4.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+        }
+
+        @keyframes giftIdleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes lidUncapSequence {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+            30% { transform: translateY(-28px) translateX(-3px) rotate(-5deg); opacity: 1; }
+            48% { transform: translateY(-20px) translateX(-1px) rotate(-2.5deg); opacity: 1; }
+            100% { transform: translateY(-130px) translateX(22px) rotate(16deg); opacity: 0; }
+        }
+
+        @keyframes glowUncapSequence {
+            0% { opacity: 0; transform: translateY(16px) scale(0.45); }
+            38% { opacity: 1; transform: translateY(-6px) scale(1.55); }
+            72% { opacity: 0.85; transform: translateY(-14px) scale(2.05); }
+            100% { opacity: 0; transform: translateY(-28px) scale(2.35); }
+        }
+
+        @keyframes sparkUncapSequence {
+            0% { opacity: 0; transform: translateX(-50%) translateY(18px) scaleY(0.2) scaleX(0.6); }
+            45% { opacity: 0.95; transform: translateX(-50%) translateY(-4px) scaleY(1.15) scaleX(1.05); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-24px) scaleY(1.35) scaleX(1.25); }
+        }
+
+        .gift-glow-burst {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(255, 248, 210, 0.9) 0%, rgba(243, 208, 138, 0.35) 45%, rgba(0, 0, 0, 0) 74%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .gift-spark-beam {
+            position: absolute;
+            top: 46px;
+            left: 50%;
+            width: 150px;
+            height: 92px;
+            transform: translateX(-50%) scaleY(0.2);
+            transform-origin: bottom center;
+            background: linear-gradient(to top, rgba(255, 244, 196, 0.85), rgba(243, 208, 138, 0.25) 60%, rgba(255, 255, 255, 0));
+            clip-path: polygon(50% 0%, 90% 100%, 10% 100%);
+            filter: blur(6px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .gift-svg {
+            position: relative;
+            z-index: 3;
+            width: 280px;
+            height: 235px;
+            overflow: visible;
+            filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+        }
+
+        .gift-lid-group { transform-origin: 140px 88px; will-change: transform, opacity; }
+        .gift-box-base {
+            transform-origin: 140px 168px;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.52s, opacity 0.6s ease 0.58s;
+            will-change: transform, opacity;
+        }
+
+        .ribbon-cta {
+            position: relative;
+            z-index: 30;
+            margin-top: 14px;
+            padding: 9px 24px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #f7d998;
+            background: rgba(12, 14, 28, 0.88);
+            border: 1px solid rgba(243, 208, 138, 0.65);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(243, 208, 138, 0.24);
+            white-space: nowrap;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+        }
+
+        .ribbon-overlay:hover .gift-stage { transform: translateY(-4px) scale(1.02); }
+        .ribbon-fullbleed.is-untied .gift-stage { animation: none; }
+        .ribbon-fullbleed.is-untied .ribbon-cta { opacity: 0; }
+        .ribbon-fullbleed.is-untied .gift-lid-group { animation: lidUncapSequence 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .ribbon-fullbleed.is-untied .gift-glow-burst { animation: glowUncapSequence 0.85s ease-out 0.18s forwards; }
+        .ribbon-fullbleed.is-untied .gift-spark-beam { animation: sparkUncapSequence 0.8s ease-out 0.18s forwards; }
+        .ribbon-fullbleed.is-untied .gift-box-base { transform: translateY(28px) scale(0.96); opacity: 0; }
+        .ribbon-fullbleed.is-untied { min-height: auto; padding: 0 16px; }
+        .ribbon-fullbleed.is-untied .ribbon-overlay { display: none; }
+
+        .video-slot-card {
+            position: absolute;
+            z-index: 5;
+            width: min(92vw, 760px);
+            min-height: 240px;
+            border-radius: 1.5rem;
+            background: rgba(12, 14, 28, 0.88);
+            border: 1px solid rgba(243, 208, 138, 0.42);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 28px rgba(243, 208, 138, 0.08);
+            opacity: 0;
+            transform: scale(0.94) translateY(18px);
+            transition: opacity 0.85s ease 0.55s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+            pointer-events: none;
+        }
+
+        .ribbon-fullbleed.is-untied .video-slot-card {
+            position: relative;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        .section03-card {
+            background: rgba(255, 245, 238, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(243, 208, 138, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 28px rgba(243, 208, 138, 0.07);
+        }
+
+        .timeline-years-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(76px, max-content));
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .year-pill {
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: #fff3d6;
+            background: rgba(255, 245, 238, 0.06);
+            border: 1px solid rgba(243, 208, 138, 0.34);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            text-align: center;
+        }
+
+        .year-2027-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 22px;
+            padding: 16px 24px;
+            min-height: 112px;
+        }
+
+        .year-2027-halo {
+            position: absolute;
+            width: 220px;
+            height: 110px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(243, 208, 138, 0.34) 0%, rgba(248, 200, 220, 0.14) 52%, rgba(0, 0, 0, 0) 78%);
+            filter: blur(12px);
+            opacity: 0;
+            transform: scale(0.75);
+            transition: opacity 1.8s ease 0.35s, transform 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+            pointer-events: none;
+        }
+
+        .year-2027-number {
+            position: relative;
+            z-index: 2;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 4.6rem);
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            line-height: 1.05;
+            background: linear-gradient(180deg, #fff7dc 0%, #f3d08a 58%, #d6a44e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+            transform: translateY(18px) scale(0.92);
+            filter: blur(6px);
+            transition: opacity 1.9s ease 0.45s, transform 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, filter 1.8s ease 0.45s;
+        }
+
+        .year-2027-caption {
+            position: relative;
+            z-index: 2;
+            margin-top: 8px;
+            font-size: 12px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(248, 200, 220, 0.88);
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 1.5s ease 1.15s, transform 1.5s ease 1.15s;
+        }
+
+        .section03-card.is-revealed .year-2027-halo { opacity: 1; transform: scale(1.18); }
+        .section03-card.is-revealed .year-2027-number { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        .section03-card.is-revealed .year-2027-caption { opacity: 1; transform: translateY(0); }
+
+        .nicknames-cloud { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 720px; margin: 0 auto; }
+        .nickname-chip { padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 400; letter-spacing: 0.03em; }
+        .nickname-chip--sweet { color: #ffe9b8; background: rgba(243, 208, 138, 0.11); border: 1px solid rgba(243, 208, 138, 0.34); }
+        .nickname-chip--playful { color: #ffd8e8; background: rgba(248, 200, 220, 0.10); border: 1px solid rgba(248, 200, 220, 0.30); }
+        .nickname-chip--name { color: #ffffff; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 245, 238, 0.36); }
+
+        .quiz-card-panel {
+            width: 100%;
+            height: 100%;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            background: radial-gradient(circle at 50% 0%, rgba(243, 208, 138, 0.14), rgba(12, 14, 28, 0.92) 70%);
+        }
+
+        .quiz-badge { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #f3d08a; }
+        .quiz-question { font-family: 'Playfair Display', serif; font-size: clamp(1rem, 2.5vw, 1.45rem); color: #ffffff; line-height: 1.35; }
+        .quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        @media (max-width: 540px) { .quiz-options { grid-template-columns: 1fr; } }
+
+        .quiz-option-btn {
+            padding: 11px 14px;
+            border-radius: 0.9rem;
+            font-size: 13px;
+            font-weight: 500;
+            color: #fff8f0;
+            background: rgba(255, 245, 238, 0.07);
+            border: 1px solid rgba(243, 208, 138, 0.35);
+            cursor: pointer;
+        }
+
+        .quiz-feedback { min-height: 20px; font-size: 12px; color: #f8c8dc; }
+        .quiz-next-btn, .quiz-submit-btn {
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #12172d;
+            background: linear-gradient(135deg, #fff0c2, #f3d08a);
+            cursor: pointer;
+        }
+
+        .quiz-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 0.9rem;
+            font-size: 13px;
+            color: #fff8f0;
+            background: rgba(255, 245, 238, 0.08);
+            border: 1px solid rgba(243, 208, 138, 0.42);
+            outline: none;
+        }
+
+        @keyframes festiveShimmerFloat {
+            0%, 100% { transform: translateY(0px) scale(1); background-position: 0% 50%; }
+            50% { transform: translateY(-4px) scale(1.03); background-position: 100% 50%; }
+        }
+
+        .festive-title-animated {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 4.4rem);
+            font-weight: 700;
+            line-height: 1.12;
+            background: linear-gradient(90deg, #fff6d6 0%, #f3d08a 30%, #ffd6e7 55%, #f3d08a 80%, #fff6d6 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: festiveShimmerFloat 4.2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .scroll-blur-reveal {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(22px) scale(0.985);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .scroll-blur-reveal.is-inview { opacity: 1; filter: blur(0px); transform: translateY(0px) scale(1); }
+
+        .section-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #f3d08a;
+            background: linear-gradient(135deg, rgba(243, 208, 138, 0.14), rgba(248, 200, 220, 0.06));
+            border: 1px solid rgba(243, 208, 138, 0.36);
+        }
+
+        .portrait-frame-card {
+            border-radius: 1.35rem;
+            padding: 10px;
+            background: linear-gradient(160deg, rgba(255, 245, 238, 0.11), rgba(243, 208, 138, 0.05) 55%, rgba(248, 200, 220, 0.07));
+            border: 1px solid rgba(243, 208, 138, 0.42);
+        }
+
+        .portrait-frame-inner { position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 1rem; overflow: hidden; }
+        .portrait-frame-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .portrait-caption { margin-top: 9px; display: flex; justify-content: space-between; padding: 0 4px; font-size: 11px; color: rgba(255, 240, 210, 0.84); }
+
+        .section02-shell {
+            width: 100%;
+            max-width: 56rem;
+            margin: 0 auto;
+            padding: 22px 16px 26px;
+            border-radius: 1.75rem;
+            background: linear-gradient(180deg, rgba(255, 245, 238, 0.05), rgba(243, 208, 138, 0.03));
+            border: 1px solid rgba(243, 208, 138, 0.24);
+        }
+
+        .gift-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(5, 8, 18, 0.78);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gift-modal-backdrop.is-open { opacity: 1; }
+
+        .gift-modal-card {
+            position: relative;
+            width: min(94vw, 600px);
+            max-height: 88vh;
+            overflow-y: auto;
+            border-radius: 1.75rem;
+            padding: 26px 24px;
+            background: radial-gradient(circle at 50% 0%, rgba(243, 208, 138, 0.18), rgba(14, 17, 34, 0.96) 72%);
+            border: 1px solid rgba(243, 208, 138, 0.5);
+        }
+
+        .gift-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            color: #f7d998;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(243, 208, 138, 0.35);
+            cursor: pointer;
+        }
+
+        .composed-letter-box { border-radius: 1.35rem; padding: 20px; background: rgba(255, 245, 238, 0.05); border: 1px solid rgba(243, 208, 138, 0.34); }
+        .composed-fill { color: #f3d08a; font-weight: 600; text-decoration: underline; }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-warm-gold/30 selection:text-warm-gold flex flex-col justify-between relative">
 
-    <!-- Canvas de fondo animado: Nieve, Estrellas y Luces Bokeh -->
+    <div id="giftModalOverlay" class="gift-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalQuizQuestion">
+        <div class="gift-modal-card text-left space-y-4">
+            <button id="giftModalClose" type="button" class="gift-modal-close" aria-label="Cerrar recuadro">✕</button>
+
+            <div id="modalQuizView" class="space-y-4">
+                <div class="flex items-center justify-between gap-2 pr-8">
+                    <span id="modalQuizStep" class="quiz-badge">Pregunta 1 de 4</span>
+                    <span class="text-xs text-amber-100/70">Completa tu carta</span>
+                </div>
+                <h4 id="modalQuizQuestion" class="quiz-question">Cargando pregunta...</h4>
+                <div id="modalQuizOptions" class="quiz-options"></div>
+                <div class="flex items-center justify-between gap-3 pt-1">
+                    <p id="modalQuizFeedback" class="quiz-feedback"></p>
+                    <button id="modalQuizNext" type="button" class="quiz-next-btn is-hidden">Siguiente</button>
+                    <button id="modalQuizFinish" type="button" class="quiz-submit-btn is-hidden">Ver mi carta ✨</button>
+                </div>
+            </div>
+
+            <div id="modalLetterView" class="is-hidden space-y-4 text-center">
+                <span class="section-pill">✦ Tu Carta Completada</span>
+                <h4 class="font-script text-3xl sm:text-4xl text-warm-gold gold-glow">Para ti, Dallyana</h4>
+                <div id="composedLetterText" class="composed-letter-box font-serif italic text-base sm:text-lg text-amber-50/95 leading-relaxed text-left"></div>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button id="modalQuizRestart" type="button" class="quiz-option-btn text-center">Responder de nuevo</button>
+                    <button id="modalContinueToVideo" type="button" class="quiz-submit-btn">Terminé de leer ✨</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="snow flower.mp3" loop preload="auto"></audio>
     <canvas id="winterCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <div id="ambientGlow" class="fixed top-[-15%] left-1/2 -translate-x-1/2 w-[80vw] h-[40vh] bg-amber-500/10 blur-[120px] rounded-full pointer-events-none z-0 transition-all duration-1000"></div>
 
-    <!-- Destello superior cálido decorativo -->
-    <div class="fixed top-[-15%] left-1/2 -translate-x-1/2 w-[80vw] h-[40vh] bg-amber-500/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
-
-    <!-- Barra superior sutil -->
-    <header class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 flex justify-center sm:justify-start items-center">
+    <header id="topHeader" class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 flex justify-center items-center transition-opacity duration-700">
         <div class="flex items-center gap-2 text-warm-gold/80 text-xs sm:text-sm tracking-widest uppercase">
             <span>✨ 12 Dic — 25 Dic</span>
         </div>
     </header>
 
-    <!-- Contenido Principal -->
-    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-8 sm:py-12">
-        <div class="glass-card w-full max-w-3xl rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
-            
-            <!-- Adorno superior de estrella -->
+    <main class="relative z-10 flex-grow w-full flex flex-col items-center justify-center py-8 sm:py-12">
+
+        <!-- 1. CUENTA REGRESIVA REAL (2026-2027) -->
+        <div id="countdownCard" class="glass-card w-[92%] max-w-3xl mx-auto rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden transition-opacity duration-700">
             <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-warm-gold/10 border border-warm-gold/30 mb-5 animate-float">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-warm-gold" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2l2.39 7.26H22l-6.19 4.5 2.36 7.24L12 16.5l-6.17 4.5 2.36-7.24L2 9.26h7.61L12 2z"/>
                 </svg>
             </div>
 
-            <!-- Saludo Romántico -->
-            <p class="font-script text-3xl sm:text-4xl md:text-5xl text-warm-gold gold-glow mb-2">
-                De Jhonny para Dallyana
-            </p>
-
-            <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
-                Cuenta regresiva
-            </h1>
-
+            <p class="font-script text-3xl sm:text-4xl md:text-5xl text-warm-gold gold-glow mb-2">De Jhonny para Dallyana</p>
+            <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Cuenta regresiva</h1>
             <p class="font-sans text-sm sm:text-base md:text-lg text-amber-100/85 max-w-xl mx-auto leading-relaxed font-light mb-8 sm:mb-10">
                 "Cada segundo que pasa me acerca más a abrazarte bajo las luces de Navidad y celebrar el mejor regalo de mi vida: tú."
             </p>
 
-            <!-- Contenedor de la Cuenta Regresiva -->
             <div id="countdownContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto mb-8">
-                <!-- Días -->
                 <div class="countdown-box rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
                     <span id="days" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-warm-gold gold-glow">00</span>
                     <span class="text-xs sm:text-sm uppercase tracking-widest text-amber-100/70 mt-2">Días</span>
                 </div>
-                <!-- Horas -->
                 <div class="countdown-box rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
                     <span id="hours" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white">00</span>
                     <span class="text-xs sm:text-sm uppercase tracking-widest text-amber-100/70 mt-2">Horas</span>
                 </div>
-                <!-- Minutos -->
                 <div class="countdown-box rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
                     <span id="minutes" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white">00</span>
                     <span class="text-xs sm:text-sm uppercase tracking-widest text-amber-100/70 mt-2">Minutos</span>
                 </div>
-                <!-- Segundos -->
                 <div class="countdown-box rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
                     <span id="seconds" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-soft-rose">00</span>
                     <span class="text-xs sm:text-sm uppercase tracking-widest text-amber-100/70 mt-2">Segundos</span>
                 </div>
             </div>
 
-            <!-- Mensaje Especial al llegar el 25 de Diciembre (Oculto hasta la fecha) -->
-            <div id="christmasArrivalMessage" class="hidden py-6 px-4 rounded-2xl bg-gradient-to-r from-red-900/40 via-amber-900/30 to-red-900/40 border border-warm-gold/40 mb-8">
-                <h2 class="font-script text-4xl sm:text-6xl text-warm-gold gold-glow mb-3">
-                    ¡Feliz Navidad, mi amor! 🎄❤️
-                </h2>
-                <p class="text-amber-100 text-base sm:text-lg max-w-lg mx-auto">
-                    El momento llegó. Gracias por iluminar mis días más que cualquier estrella. ¡Te amo infinitamente!
-                </p>
-            </div>
-
-            <!-- Barra de progreso romántica del 12 al 25 de diciembre -->
             <div class="max-w-md mx-auto mb-6">
                 <div class="flex justify-between text-xs text-amber-200/70 mb-1.5 px-1">
                     <span>12 de Diciembre</span>
@@ -166,621 +602,643 @@
                     <span>25 de Diciembre ✨</span>
                 </div>
                 <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden p-[1px]">
-                    <div id="progressBar" class="h-full bg-gradient-to-r from-rose-400 via-warm-gold to-amber-300 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-rose-400 via-warm-gold to-amber-300 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
             </div>
 
-            <!-- Pie de tarjeta con dedicatoria especial y corazón latente -->
-            <div class="pt-4 border-t border-white/10 flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm text-amber-100/80 max-w-lg mx-auto">
-            <!-- Pie de tarjeta con corazón latente -->
             <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-amber-100/80 max-w-xl mx-auto leading-relaxed">
                 <span>El tiempo es relativamente oro, por eso cada momento a tu lado es mi más grande tesoro que guardo en mi corazón</span>
                 <span class="inline-block text-rose-400 animate-heartbeat text-base">❤️</span>
             </div>
+
+            <div class="mt-5">
+                <button id="skipSimBtn" type="button" class="text-[11px] uppercase tracking-widest text-warm-gold/70 hover:text-warm-gold underline underline-offset-4 cursor-pointer">
+                    Ir directo a Entrar (prueba)
+                </button>
+            </div>
         </div>
+
+        <!-- 2. BOTÓN "ENTRAR" (aparece directo al llegar la cuenta regresiva a 0) -->
+        <div id="enterScreen" class="is-hidden is-faded transition-opacity duration-1000 flex flex-col items-center justify-center">
+            <button id="enterButton" type="button" class="enter-btn px-12 py-4 rounded-full font-serif text-2xl sm:text-3xl tracking-widest uppercase gold-glow cursor-pointer">
+                Entrar
+            </button>
+        </div>
+
+        <!-- 3. SALUDO INICIAL -->
+        <div id="greetingScreen" class="is-hidden is-faded transition-opacity duration-1000 w-[92%] max-w-3xl mx-auto text-center">
+            <div class="glass-card rounded-3xl p-8 sm:p-12">
+                <h2 class="font-script text-4xl sm:text-6xl text-warm-gold gold-glow mb-3">¡Feliz Navidad, Dallyana! ✨</h2>
+                <p class="text-amber-100/85 text-sm sm:text-base font-light">Preparando tu rincón especial...</p>
+            </div>
+        </div>
+
+        <!-- 4. ACTUALIZACIONES -->
+        <section id="actualizacionesContainer" class="is-hidden is-faded transition-opacity duration-1000 w-full flex flex-col items-center space-y-6">
+            <div class="glass-card w-[92%] max-w-4xl mx-auto rounded-3xl p-7 sm:p-10 text-center">
+                <p class="text-xs uppercase tracking-[0.25em] text-warm-gold/85 mb-3">✨ Capítulo 2026 — 2027 ✨</p>
+                <h3 class="festive-title-animated">Te deseo una Feliz Navidad</h3>
+            </div>
+
+            <div id="modulosActualizaciones" class="w-full flex flex-col items-center space-y-6">
+                <article id="seccion01" class="glass-card scroll-blur-reveal w-[92%] max-w-4xl mx-auto rounded-3xl p-7 sm:p-10 space-y-7 relative overflow-hidden">
+                    <div class="text-center space-y-3 relative">
+                        <div class="section-pill"><span>✦ Sección 01 · Recuerdos del Corazón</span></div>
+                        <h4 class="font-script text-3xl sm:text-4xl text-warm-gold gold-glow pt-1">Siempre presente en mi Navidad</h4>
+                        <blockquote class="relative max-w-3xl mx-auto rounded-2xl bg-white/[0.03] border border-warm-gold/20 px-5 py-5 sm:px-8 sm:py-6">
+                            <p class="font-serif italic text-base sm:text-xl md:text-[22px] text-amber-50/95 leading-relaxed">
+                                Navidad: fechas que siempre tuvieron una luz especial para mí porque tú estabas en ellas. Aunque nunca pasamos una Navidad juntos, sin importar dónde estuviera, siempre te llevé presente en mi corazón.
+                            </p>
+                        </blockquote>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1">
+                        <figure class="portrait-frame-card m-0">
+                            <div class="portrait-frame-inner">
+                                <img id="fotoSeccion1_1" src="Picsart_26-12-24_08-54-45-151.jpg" alt="Atardecer juntos en silueta" style="object-position: 50% 58%;">
+                            </div>
+                            <figcaption class="portrait-caption">
+                                <span class="font-serif text-warm-gold">Atardecer nuestro</span>
+                                <span>✦ 01</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="portrait-frame-card m-0">
+                            <div class="portrait-frame-inner">
+                                <img id="fotoSeccion1_2" src="IMG_20260602_151546_611.jpg" alt="Recuerdo cómplice juntos" style="object-position: 50% 35%;">
+                            </div>
+                            <figcaption class="portrait-caption">
+                                <span class="font-serif text-warm-gold">Cómplices de siempre</span>
+                                <span>✦ 02</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div id="letterActionsBar" class="is-hidden flex flex-wrap items-center justify-center gap-3 pt-1">
+                        <button id="reopenLetterBarBtn" type="button" class="quiz-option-btn text-center">📖 Leer carta</button>
+                        <button id="dec31BarBtn" type="button" class="quiz-submit-btn is-hidden">✨ abrir en 31 de diciembre</button>
+                    </div>
+                    <p id="dec31Notice" class="is-hidden text-xs sm:text-sm text-soft-rose font-medium text-center">
+                        que el 31 te dije, no seas necia jaja
+                    </p>
+                </article>
+
+                <article id="seccion02" class="section02-shell scroll-blur-reveal w-[92%] flex flex-col items-center space-y-3">
+                    <div class="text-center space-y-1">
+                        <div class="section-pill"><span>🎁 Sección 02 · Sorpresa Guardada</span></div>
+                    </div>
+
+                    <div id="ribbonStage" class="ribbon-fullbleed">
+                        <div id="ribbonTrigger" class="ribbon-overlay" role="button" tabindex="0" aria-label="Abrir caja de regalo">
+                            <div class="gift-stage">
+                                <div class="gift-glow-burst"></div>
+                                <div class="gift-spark-beam"></div>
+                                <svg class="gift-svg" viewBox="0 0 280 235" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="giftBoxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#e3294d"/>
+                                            <stop offset="55%" stop-color="#9e122d"/>
+                                            <stop offset="100%" stop-color="#4d0614"/>
+                                        </linearGradient>
+                                        <linearGradient id="giftLidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#ff496c"/>
+                                            <stop offset="50%" stop-color="#c41838"/>
+                                            <stop offset="100%" stop-color="#6b091c"/>
+                                        </linearGradient>
+                                        <linearGradient id="giftGoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#fff0c2"/>
+                                            <stop offset="52%" stop-color="#e3ba64"/>
+                                            <stop offset="100%" stop-color="#9b6d22"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <ellipse cx="140" cy="222" rx="102" ry="10" fill="rgba(0,0,0,0.45)"/>
+                                    <g class="gift-box-base">
+                                        <rect x="52" y="106" width="176" height="112" rx="14" fill="url(#giftBoxGrad)" stroke="url(#giftGoldGrad)" stroke-width="2.5"/>
+                                        <rect x="124" y="106" width="32" height="112" fill="url(#giftGoldGrad)"/>
+                                    </g>
+                                    <g class="gift-lid-group">
+                                        <rect x="40" y="76" width="200" height="36" rx="10" fill="url(#giftLidGrad)" stroke="url(#giftGoldGrad)" stroke-width="2.5"/>
+                                        <rect x="124" y="76" width="32" height="36" fill="url(#giftGoldGrad)"/>
+                                        <path d="M134 76 C96 24, 52 40, 76 76 C90 94, 122 82, 136 76 Z" fill="url(#giftGoldGrad)" stroke="#fff4d1" stroke-width="2"/>
+                                        <path d="M146 76 C184 24, 228 40, 204 76 C190 94, 158 82, 144 76 Z" fill="url(#giftGoldGrad)" stroke="#fff4d1" stroke-width="2"/>
+                                        <rect x="126" y="58" width="28" height="28" rx="8" fill="#ffe6a3" stroke="#9b6d22" stroke-width="2"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <span class="ribbon-cta">🎁 Toca para abrir tu regalo ✨</span>
+                        </div>
+
+                        <div id="videoSlotCard" class="video-slot-card mx-auto flex items-center justify-center">
+                            <div id="giftVideoStage" class="w-full flex flex-col items-center justify-center px-5 py-7 text-center gap-4">
+                                <div class="space-y-1.5 max-w-xl">
+                                    <span class="block text-warm-gold text-lg sm:text-2xl font-serif">💌 Tu carta está lista</span>
+                                    <span id="quizFinalSummary" class="block text-xs sm:text-sm text-amber-100/80 leading-relaxed">Responde las preguntas para armar tu carta.</span>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+                                    <button id="reopenLetterBtn" type="button" class="quiz-option-btn text-center whitespace-nowrap">📖 Leer carta</button>
+                                    <button id="dec31Btn" type="button" class="quiz-submit-btn is-hidden whitespace-nowrap">✨ Abrir en 31 de diciembre</button>
+                                </div>
+                                <p id="dec31StageMsg" class="is-hidden text-xs sm:text-sm text-soft-rose font-medium pt-1">
+                                    que el 31 te dije, no seas necia jaja
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article id="seccion03" class="section03-card scroll-blur-reveal w-[92%] max-w-4xl mx-auto rounded-3xl p-6 sm:p-9 text-center space-y-6">
+                    <div class="space-y-2">
+                        <div class="section-pill"><span>✦ Sección 03 · Nuestro Camino</span></div>
+                        <h4 class="font-serif text-xl sm:text-3xl text-white font-semibold">Lo que ya vivimos y lo que viene</h4>
+                    </div>
+
+                    <div class="timeline-years-row">
+                        <span class="year-pill">2020</span><span class="year-pill">2021</span><span class="year-pill">2022</span>
+                        <span class="year-pill">2023</span><span class="year-pill">2024</span><span class="year-pill">2025</span><span class="year-pill">2026</span>
+                    </div>
+
+                    <div id="year2027Stage" class="year-2027-stage">
+                        <div class="year-2027-halo"></div>
+                        <div class="year-2027-number">2027</div>
+                        <div class="year-2027-caption">tu próximo capitulo está a días de iniciar</div>
+                    </div>
+
+                    <div class="pt-5 border-t border-white/10 space-y-4">
+                        <p class="font-script text-2xl sm:text-3xl text-warm-gold gold-glow">En todas tus versiones</p>
+                        <div class="nicknames-cloud">
+                            <span class="nickname-chip nickname-chip--sweet">niña</span>
+                            <span class="nickname-chip nickname-chip--sweet">bebé</span>
+                            <span class="nickname-chip nickname-chip--sweet">princesa</span>
+                            <span class="nickname-chip nickname-chip--sweet">cosi</span>
+                            <span class="nickname-chip nickname-chip--sweet">moshi</span>
+                            <span class="nickname-chip nickname-chip--sweet">linda</span>
+                            <span class="nickname-chip nickname-chip--sweet">hermosa</span>
+                            <span class="nickname-chip nickname-chip--name">Darlyn</span>
+                            <span class="nickname-chip nickname-chip--name">tathy</span>
+                            <span class="nickname-chip nickname-chip--playful">carecebra</span>
+                            <span class="nickname-chip nickname-chip--playful">babosa</span>
+                            <span class="nickname-chip nickname-chip--playful">mugrosa</span>
+                            <span class="nickname-chip nickname-chip--playful">mocosa</span>
+                            <span class="nickname-chip nickname-chip--playful">enferma</span>
+                            <span class="nickname-chip nickname-chip--playful">tonta</span>
+                            <span class="nickname-chip nickname-chip--playful">chinita</span>
+                            <span class="nickname-chip nickname-chip--playful">frentona</span>
+                            <span class="nickname-chip nickname-chip--playful">cabezona</span>
+                            <span class="nickname-chip nickname-chip--playful">gordita</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
 
-    <!-- Aviso sutil que desaparece automáticamente al iniciar el sonido -->
     <footer class="relative z-10 text-center pb-5 px-4">
-        <p id="audioHint" class="text-xs text-amber-200/60 transition-opacity duration-700">
-            ✨ Toca cualquier parte de la pantalla para disfrutar la melodía navideña
+        <p id="audioHint" class="text-xs text-amber-200/60 transition-opacity duration-700 cursor-pointer">
+            ✨ Toca la pantalla para la melodía de la cuenta regresiva · Al entrar sonará snow flower.mp3
         </p>
     </footer>
 
     <script>
-        /**
-         * ============================================================================
-         * 1. CUENTA REGRESIVA EN TIEMPO REAL (12 DIC 2026 -> 25 DIC 2026)
-         * ============================================================================
-         */
-        const nowInitial = new Date();
-        let targetYear = nowInitial.getFullYear();
-        if (nowInitial.getMonth() === 11 && nowInitial.getDate() > 25) {
-            targetYear += 1;
-        }
-        const START_DATE = new Date(`${targetYear}-12-12T00:00:00`).getTime();
-        const TARGET_DATE = new Date(`${targetYear}-12-25T00:00:00`).getTime();
+        (function () {
+            const MODO_SIMULACION = false;
+            const DURACION_SALUDO_MS = 5000;
 
-        const daysEl = document.getElementById('days');
-        const hoursEl = document.getElementById('hours');
-        const minutesEl = document.getElementById('minutes');
-        const secondsEl = document.getElementById('seconds');
-        const progressBar = document.getElementById('progressBar');
-        const progressPercent = document.getElementById('progressPercent');
-        const countdownContainer = document.getElementById('countdownContainer');
-        const christmasArrivalMessage = document.getElementById('christmasArrivalMessage');
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = TARGET_DATE - now;
+            const topHeader = document.getElementById('topHeader');
+            const countdownCard = document.getElementById('countdownCard');
+            const enterScreen = document.getElementById('enterScreen');
+            const enterButton = document.getElementById('enterButton');
+            const skipSimBtn = document.getElementById('skipSimBtn');
+            const greetingScreen = document.getElementById('greetingScreen');
+            const actualizacionesContainer = document.getElementById('actualizacionesContainer');
+            const ambientGlow = document.getElementById('ambientGlow');
 
-            // Calcular porcentaje de progreso entre el 12 y el 25 de diciembre
-            const totalDuration = TARGET_DATE - START_DATE;
-            const elapsed = now - START_DATE;
-            let percentage = Math.min(100, Math.max(0, (elapsed / totalDuration) * 100));
-            progressBar.style.width = `${percentage.toFixed(1)}%`;
-            progressPercent.textContent = `${Math.floor(percentage)}%`;
+            const ribbonStage = document.getElementById('ribbonStage');
+            const ribbonTrigger = document.getElementById('ribbonTrigger');
 
-            // Si ya llegó el 25 de diciembre
-            if (distance <= 0) {
-                countdownContainer.classList.add('hidden');
-                christmasArrivalMessage.classList.remove('hidden');
-                progressBar.style.width = '100%';
-                progressPercent.textContent = '100%';
-                return;
+            let countdownFinished = false;
+            let countdownTimer = null;
+            let useSparklesInsteadOfSnow = false;
+            let letterCompleted = false;
+            let letterFinishedReading = false;
+            let quizIndex = 0;
+            const quizAnswers = {};
+
+            const quizQuestions = [
+                { type: "text", q: "¿Recuerdas aquella nuestra fecha especial?", placeholder: "Escribe nuestra fecha especial...", isLast: false },
+                { type: "text", q: "¿Cuántos años han pasado desde aquel entonces?", placeholder: "Escribe cuántos años...", isLast: false },
+                { type: "text", q: "¿A dónde salimos por primera vez?", placeholder: "Escribe el lugar de nuestra primera salida...", isLast: false },
+                { type: "text", q: "¿Qué recuerdos locos tienes de nosotros?", placeholder: "Cuéntame esos recuerdos locos...", isLast: true }
+            ];
+
+            const giftModalOverlay = document.getElementById('giftModalOverlay');
+            const giftModalClose = document.getElementById('giftModalClose');
+            const modalQuizView = document.getElementById('modalQuizView');
+            const modalLetterView = document.getElementById('modalLetterView');
+            const modalQuizStep = document.getElementById('modalQuizStep');
+            const modalQuizQuestion = document.getElementById('modalQuizQuestion');
+            const modalQuizOptions = document.getElementById('modalQuizOptions');
+            const modalQuizFeedback = document.getElementById('modalQuizFeedback');
+            const modalQuizNext = document.getElementById('modalQuizNext');
+            const modalQuizFinish = document.getElementById('modalQuizFinish');
+            const composedLetterText = document.getElementById('composedLetterText');
+            const modalQuizRestart = document.getElementById('modalQuizRestart');
+            const modalContinueToVideo = document.getElementById('modalContinueToVideo');
+            const quizFinalSummary = document.getElementById('quizFinalSummary');
+            const reopenLetterBtn = document.getElementById('reopenLetterBtn');
+            const reopenLetterBarBtn = document.getElementById('reopenLetterBarBtn');
+            const letterActionsBar = document.getElementById('letterActionsBar');
+            const dec31Btn = document.getElementById('dec31Btn');
+            const dec31BarBtn = document.getElementById('dec31BarBtn');
+            const dec31Notice = document.getElementById('dec31Notice');
+            const dec31StageMsg = document.getElementById('dec31StageMsg');
+
+            function escapeHtml(str) {
+                return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             }
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            function buildComposedLetter() {
+                const fechaEspecial = escapeHtml(quizAnswers[0] || 'esa fecha especial');
+                const anios = escapeHtml(quizAnswers[1] || 'varios');
+                const primeraSalida = escapeHtml(quizAnswers[2] || 'aquel lugar');
+                const recuerdosLocos = escapeHtml(quizAnswers[3] || 'nuestras locuras');
+                return `“Desde aquel inicio del <span class="composed-fill">${fechaEspecial}</span>, han pasado ya casi <span class="composed-fill">${anios}</span> años desde que nos venimos conociendo; aún recuerdo aquella primera salida <span class="composed-fill">${primeraSalida}</span>. Llevamos recorriendo juntos ya años, y dejamos recuerdos lindos como <span class="composed-fill">${recuerdosLocos}</span>. En esta Navidad te tengo presente en mi corazón.”`;
+            }
 
-            daysEl.textContent = String(days).padStart(2, '0');
-            hoursEl.textContent = String(hours).padStart(2, '0');
-            minutesEl.textContent = String(minutes).padStart(2, '0');
-            secondsEl.textContent = String(seconds).padStart(2, '0');
-        }
+            function syncLetterButtons() {
+                if (letterCompleted && letterActionsBar) letterActionsBar.classList.remove('is-hidden');
+                if (letterFinishedReading) {
+                    if (dec31Btn) dec31Btn.classList.remove('is-hidden');
+                    if (dec31BarBtn) dec31BarBtn.classList.remove('is-hidden');
+                }
+            }
 
-        // Iniciar actualización cada segundo
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
+            function renderModalQuizQuestion() {
+                const item = quizQuestions[quizIndex];
+                modalQuizStep.textContent = `Pregunta ${quizIndex + 1} de ${quizQuestions.length}`;
+                modalQuizQuestion.textContent = item.q;
+                modalQuizFeedback.textContent = '';
+                modalQuizNext.classList.add('is-hidden');
+                modalQuizFinish.classList.add('is-hidden');
+                modalQuizOptions.innerHTML = '';
+                modalQuizOptions.style.gridTemplateColumns = '1fr';
 
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'quiz-input';
+                input.placeholder = item.placeholder;
+                input.value = quizAnswers[quizIndex] || '';
 
-        /**
-         * ============================================================================
-         * 2. SINTETIZADOR DE PIANO SUAVE: VILLANCICO "NOCHE DE PAZ" (WEB AUDIO API)
-         * ============================================================================
-         */
-        class SoftChristmasPiano {
-            constructor() {
-                this.ctx = null;
-                this.isPlaying = false;
-                this.timerId = null;
-                this.noteIndex = 0;
-
-                // Frecuencias musicales (Hz)
-                const N = {
-                    C3: 130.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08,
-                    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
-                    A4: 440.00, Bb4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46
+                const syncState = function () {
+                    const val = input.value.trim();
+                    quizAnswers[quizIndex] = val;
+                    if (item.isLast) {
+                        modalQuizFinish.classList.toggle('is-hidden', val.length === 0);
+                    } else {
+                        modalQuizNext.classList.toggle('is-hidden', val.length === 0);
+                    }
                 };
 
-                // Melodía y acompañamiento suave de "Noche de Paz" (Silent Night) en Fa Mayor
-                // Cada paso: { melody: [notas], bass: [notas de acorde], duration: segundos }
-                this.song = [
-                    // "No-che de paz..."
-                    { m: [N.C5], b: [N.F3, N.A3], d: 1.05 },
-                    { m: [N.D5], b: [N.C4], d: 0.35 },
-                    { m: [N.C5], b: [N.A3], d: 0.70 },
-                    { m: [N.A4], b: [N.F3, N.C4], d: 2.10 },
-
-                    // "No-che de a-mor..."
-                    { m: [N.C5], b: [N.F3, N.A3], d: 1.05 },
-                    { m: [N.D5], b: [N.C4], d: 0.35 },
-                    { m: [N.C5], b: [N.A3], d: 0.70 },
-                    { m: [N.A4], b: [N.F3, N.C4], d: 2.10 },
-
-                    // "To-do duer-me en de-rre-dor..."
-                    { m: [N.G5 || 783.99], b: [N.C3, N.G3], d: 1.40 },
-                    { m: [N.G5 || 783.99], b: [N.Bb3], d: 0.70 },
-                    { m: [N.E5], b: [N.C3, N.G3, N.Bb3], d: 2.10 },
-
-                    { m: [N.F5], b: [N.F3, N.A3], d: 1.40 },
-                    { m: [N.F5], b: [N.C4], d: 0.70 },
-                    { m: [N.C5], b: [N.F3, N.A3], d: 2.10 },
-
-                    // "En-tre los as-tros que es-par-cen su luz..."
-                    { m: [N.D5], b: [N.Bb3, N.D4], d: 1.40 },
-                    { m: [N.D5], b: [N.F4], d: 0.70 },
-                    { m: [N.F5], b: [N.Bb3, N.D4], d: 1.05 },
-                    { m: [N.E5], b: [N.F4], d: 0.35 },
-                    { m: [N.D5], b: [N.D4], d: 0.70 },
-                    { m: [N.C5], b: [N.F3, N.A3], d: 1.05 },
-                    { m: [N.D5], b: [N.C4], d: 0.35 },
-                    { m: [N.C5], b: [N.A3], d: 0.70 },
-                    { m: [N.A4], b: [N.F3, N.C4], d: 2.10 },
-
-                    // "Be-lla a-nun-cian-do al ni-ñi-to Je-sús..."
-                    { m: [N.D5], b: [N.Bb3, N.D4], d: 1.40 },
-                    { m: [N.D5], b: [N.F4], d: 0.70 },
-                    { m: [N.F5], b: [N.Bb3, N.D4], d: 1.05 },
-                    { m: [N.E5], b: [N.F4], d: 0.35 },
-                    { m: [N.D5], b: [N.D4], d: 0.70 },
-                    { m: [N.C5], b: [N.F3, N.A3], d: 1.05 },
-                    { m: [N.D5], b: [N.C4], d: 0.35 },
-                    { m: [N.C5], b: [N.A3], d: 0.70 },
-                    { m: [N.A4], b: [N.F3, N.C4], d: 2.10 },
-
-                    // "Bri-lla la es-tre-lla de paz..."
-                    { m: [N.G5 || 783.99], b: [N.C3, N.G3], d: 1.40 },
-                    { m: [N.G5 || 783.99], b: [N.Bb3], d: 0.70 },
-                    { m: [N.Bb5 || 932.33], b: [N.C3, N.E4], d: 1.05 },
-                    { m: [N.G5 || 783.99], b: [N.Bb3], d: 0.35 },
-                    { m: [N.E5], b: [N.G3], d: 0.70 },
-                    { m: [N.F5], b: [N.F3, N.A3], d: 2.10 },
-                    { m: [N.A5 || 880.00], b: [N.F3, N.C4], d: 2.10 },
-
-                    // "Bri-lla la es-tre-lla de paz."
-                    { m: [N.F5], b: [N.F3, N.A3], d: 1.05 },
-                    { m: [N.C5], b: [N.C4], d: 0.35 },
-                    { m: [N.A4], b: [N.A3], d: 0.70 },
-                    { m: [N.C5], b: [N.C3, N.G3], d: 1.05 },
-                    { m: [N.Bb4], b: [N.Bb3], d: 0.35 },
-                    { m: [N.G4], b: [N.E3 || 164.81], d: 0.70 },
-                    { m: [N.F4], b: [N.F3, N.A3, N.C4], d: 3.20 }
-                ];
+                input.addEventListener('input', syncState);
+                modalQuizOptions.appendChild(input);
+                syncState();
+                setTimeout(function () { input.focus(); }, 60);
             }
 
-            initContext() {
-                if (!this.ctx) {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    this.ctx = new AudioCtx();
+            function openGiftModal() {
+                modalLetterView.classList.add('is-hidden');
+                modalQuizView.classList.remove('is-hidden');
+                giftModalOverlay.classList.remove('is-hidden');
+                requestAnimationFrame(function () { giftModalOverlay.classList.add('is-open'); });
+                renderModalQuizQuestion();
+            }
 
-                    // Filtro paso-bajo cálido para suavizar el timbre como un piano fieltro (felt piano)
-                    this.masterFilter = this.ctx.createBiquadFilter();
-                    this.masterFilter.type = 'lowpass';
-                    this.masterFilter.frequency.value = 1600;
-
-                    // Delay suave para simular acústica de sala cálida
-                    this.delay = this.ctx.createDelay();
-                    this.delay.delayTime.value = 0.28;
-                    this.delayGain = this.ctx.createGain();
-                    this.delayGain.gain.value = 0.22;
-
-                    this.masterGain = this.ctx.createGain();
-                    this.masterGain.gain.value = 0.35;
-
-                    this.masterFilter.connect(this.masterGain);
-                    this.masterFilter.connect(this.delay);
-                    this.delay.connect(this.delayGain);
-                    this.delayGain.connect(this.masterGain);
-                    this.masterGain.connect(this.ctx.destination);
+            function closeGiftModal() {
+                if (letterCompleted && !modalLetterView.classList.contains('is-hidden')) {
+                    letterFinishedReading = true;
+                    syncLetterButtons();
                 }
-                if (this.ctx.state === 'suspended') {
-                    this.ctx.resume();
+                giftModalOverlay.classList.remove('is-open');
+                setTimeout(function () { giftModalOverlay.classList.add('is-hidden'); }, 400);
+            }
+
+            modalQuizNext.addEventListener('click', function () {
+                if (quizIndex < quizQuestions.length - 1) {
+                    quizIndex += 1;
+                    renderModalQuizQuestion();
                 }
-            }
+            });
 
-            playPianoNote(freq, duration, volume = 0.28) {
-                if (!this.ctx || !this.isPlaying) return;
-                const now = this.ctx.currentTime;
-
-                // Oscilador principal (onda triangular cálida)
-                const osc1 = this.ctx.createOscillator();
-                osc1.type = 'triangle';
-                osc1.frequency.setValueAtTime(freq, now);
-
-                // Segundo oscilador sutil (senoidal una octava arriba para brillo cristalino)
-                const osc2 = this.ctx.createOscillator();
-                osc2.type = 'sine';
-                osc2.frequency.setValueAtTime(freq * 2, now);
-
-                const noteGain = this.ctx.createGain();
-                const overtoneGain = this.ctx.createGain();
-                overtoneGain.gain.value = 0.14;
-
-                // Envolvente tipo piano acústico (ataque suave, caída natural)
-                const releaseTime = Math.max(duration * 1.4, 1.2);
-                noteGain.gain.setValueAtTime(0.0001, now);
-                noteGain.gain.linearRampToValueAtTime(volume, now + 0.035);
-                noteGain.gain.exponentialRampToValueAtTime(0.0001, now + releaseTime);
-
-                osc1.connect(noteGain);
-                osc2.connect(overtoneGain);
-                overtoneGain.connect(noteGain);
-                noteGain.connect(this.masterFilter);
-
-                osc1.start(now);
-                osc2.start(now);
-                osc1.stop(now + releaseTime + 0.1);
-                osc2.stop(now + releaseTime + 0.1);
-            }
-
-            scheduleNext() {
-                if (!this.isPlaying) return;
-
-                const step = this.song[this.noteIndex];
-                // Tocar notas de melodía
-                step.m.forEach(freq => this.playPianoNote(freq, step.d, 0.28));
-                // Tocar notas de acompañamiento más suaves
-                step.b.forEach(freq => this.playPianoNote(freq, step.d * 1.2, 0.13));
-
-                this.noteIndex = (this.noteIndex + 1) % this.song.length;
-                this.timerId = setTimeout(() => this.scheduleNext(), step.d * 1000);
-            }
-
-            toggle() {
-                if (this.isPlaying) {
-                    this.stop();
-                } else {
-                    this.start();
+            modalQuizFinish.addEventListener('click', function () {
+                const input = modalQuizOptions.querySelector('input');
+                const val = input ? input.value.trim() : '';
+                if (!val) {
+                    modalQuizFeedback.textContent = 'Escribe tu respuesta para completar la carta.';
+                    return;
                 }
-                return this.isPlaying;
+                quizAnswers[quizIndex] = val;
+                composedLetterText.innerHTML = buildComposedLetter();
+                modalQuizView.classList.add('is-hidden');
+                modalLetterView.classList.remove('is-hidden');
+                letterCompleted = true;
+                quizFinalSummary.textContent = `Inicio: ${quizAnswers[0] || '-'} · Años: ${quizAnswers[1] || '-'} · Salida: ${quizAnswers[2] || '-'}`;
+                syncLetterButtons();
+            });
+
+            modalQuizRestart.addEventListener('click', function () {
+                quizIndex = 0;
+                modalLetterView.classList.add('is-hidden');
+                modalQuizView.classList.remove('is-hidden');
+                renderModalQuizQuestion();
+            });
+
+            modalContinueToVideo.addEventListener('click', function () {
+                letterFinishedReading = true;
+                syncLetterButtons();
+                closeGiftModal();
+            });
+
+            function openCompletedLetterModal() {
+                composedLetterText.innerHTML = buildComposedLetter();
+                modalQuizView.classList.add('is-hidden');
+                modalLetterView.classList.remove('is-hidden');
+                giftModalOverlay.classList.remove('is-hidden');
+                requestAnimationFrame(function () { giftModalOverlay.classList.add('is-open'); });
             }
 
-            start() {
-                this.initContext();
-                if (this.ctx.state === 'running' && !this.isPlaying) {
-                    this.isPlaying = true;
-                    this.scheduleNext();
-                    const hint = document.getElementById('audioHint');
-                    if (hint) hint.style.opacity = '0';
-                }
+            reopenLetterBtn.addEventListener('click', openCompletedLetterModal);
+            reopenLetterBarBtn.addEventListener('click', openCompletedLetterModal);
+            giftModalClose.addEventListener('click', closeGiftModal);
+            giftModalOverlay.addEventListener('click', function (e) { if (e.target === giftModalOverlay) closeGiftModal(); });
+
+            function handleDec31Click() {
+                const msg = 'que el 31 te dije, no seas necia jaja';
+                if (dec31StageMsg) { dec31StageMsg.textContent = msg; dec31StageMsg.classList.remove('is-hidden'); }
+                if (dec31Notice) { dec31Notice.textContent = msg; dec31Notice.classList.remove('is-hidden'); }
             }
-        }
+            dec31Btn.addEventListener('click', handleDec31Click);
+            dec31BarBtn.addEventListener('click', handleDec31Click);
 
-        const piano = new SoftChristmasPiano();
+            function untieRibbon() {
+                if (ribbonStage.classList.contains('is-untied')) return;
+                ribbonStage.classList.add('is-untied');
+                setTimeout(function () {
+                    ribbonTrigger.classList.add('is-hidden');
+                    quizIndex = 0;
+                    openGiftModal();
+                }, 900);
+            }
+            ribbonTrigger.addEventListener('click', untieRibbon);
 
-        // Iniciar la melodía automáticamente al cargar y desbloquear al primer gesto del usuario
-        function unlockAndPlayBackgroundMusic() {
-            piano.start();
-            if (piano.isPlaying) {
-                ['click', 'touchstart', 'keydown', 'scroll'].forEach(evt => {
-                    window.removeEventListener(evt, unlockAndPlayBackgroundMusic);
+            function showEnterOnlyScreen() {
+                if (countdownFinished) return;
+                countdownFinished = true;
+                if (countdownTimer) clearInterval(countdownTimer);
+
+                countdownCard.classList.add('is-faded');
+                topHeader.classList.add('is-faded');
+
+                setTimeout(function () {
+                    countdownCard.classList.add('is-hidden');
+                    topHeader.classList.add('is-hidden');
+                    enterScreen.classList.remove('is-hidden');
+                    setTimeout(function () { enterScreen.classList.remove('is-faded'); }, 30);
+                }, 600);
+            }
+            skipSimBtn.addEventListener('click', showEnterOnlyScreen);
+
+            const seccion03 = document.getElementById('seccion03');
+            const blurTargets = Array.from(document.querySelectorAll('.scroll-blur-reveal'));
+            function triggerBlurRevealsInView() {
+                blurTargets.forEach(function (el) {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+                        el.classList.add('is-inview');
+                        if (el.id === 'seccion03') seccion03.classList.add('is-revealed');
+                    }
                 });
             }
-        }
 
-        ['click', 'touchstart', 'keydown', 'scroll'].forEach(evt => {
-            window.addEventListener(evt, unlockAndPlayBackgroundMusic, { passive: true });
-        });
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-inview');
+                            if (entry.target.id === 'seccion03') seccion03.classList.add('is-revealed');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.14 });
+                blurTargets.forEach(function (el) { observer.observe(el); });
+            }
 
-
-        /**
-         * ============================================================================
-         * 3. FONDO ANIMADO: NIEVE, LUCES BOKEH, ESTRELLAS Y SILUETA BLANCA DE SANTA
-         * ============================================================================
-         */
-        const canvas = document.getElementById('winterCanvas');
-        const ctx = canvas.getContext('2d');
-
-        let width, height;
-        let snowflakes = [];
-        let bokehLights = [];
-        let stars = [];
-
-        // Estado de la silueta blanca de Santa Claus y sus renos
-        const santaSleigh = {
-            active: false,
-            x: -350,
-            y: 120,
-            speed: 1.35,
-            scale: 1,
-            wavePhase: 0,
-            nextPassTimer: null
-        };
-
-        function scheduleNextSantaPass(delayMs) {
-            if (santaSleigh.nextPassTimer) clearTimeout(santaSleigh.nextPassTimer);
-            santaSleigh.nextPassTimer = setTimeout(() => {
-                santaSleigh.scale = width < 640 ? 0.52 : 0.82;
-                santaSleigh.x = -340 * santaSleigh.scale;
-                santaSleigh.y = Math.max(75, height * (0.12 + Math.random() * 0.16));
-                santaSleigh.speed = width < 640 ? 1.15 : 1.55;
-                santaSleigh.wavePhase = 0;
-                santaSleigh.active = true;
-            }, delayMs);
-        }
-
-        function drawWhiteSantaAndReindeer(ctx, x, y, scale, wavePhase) {
-            ctx.save();
-            const bobY = Math.sin(wavePhase) * 6;
-            ctx.translate(x, y + bobY);
-            ctx.scale(scale, scale);
-
-            // Todo completamente en blanco puro con un ligero resplandor suave
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-            ctx.shadowColor = 'rgba(255, 255, 255, 0.45)';
-            ctx.shadowBlur = 12;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            // 1. Trineo de Santa (parte izquierda, mirando hacia la derecha)
-            ctx.beginPath();
-            // Patines inferiores curvos
-            ctx.moveTo(-155, 28);
-            ctx.lineTo(-75, 28);
-            ctx.quadraticCurveTo(-55, 28, -50, 12);
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
-            ctx.lineWidth = 3.5;
-            ctx.stroke();
-
-            // Soportes de los patines
-            ctx.beginPath();
-            ctx.moveTo(-135, 28);
-            ctx.lineTo(-130, 16);
-            ctx.moveTo(-90, 28);
-            ctx.lineTo(-85, 16);
-            ctx.lineWidth = 3;
-            ctx.stroke();
-
-            // Cuerpo del trineo
-            ctx.beginPath();
-            ctx.moveTo(-152, -8);
-            ctx.quadraticCurveTo(-155, 18, -135, 18);
-            ctx.lineTo(-78, 18);
-            ctx.quadraticCurveTo(-62, 18, -60, -2);
-            ctx.quadraticCurveTo(-78, 4, -95, 2);
-            ctx.quadraticCurveTo(-120, 0, -135, -14);
-            ctx.quadraticCurveTo(-146, -18, -152, -8);
-            ctx.closePath();
-            ctx.fill();
-
-            // Saco de regalos detrás de Santa
-            ctx.beginPath();
-            ctx.arc(-132, -10, 13, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Silueta de Santa Claus sentado en el trineo
-            ctx.beginPath();
-            // Torso y abrigo
-            ctx.ellipse(-102, -8, 13, 16, -0.1, 0, Math.PI * 2);
-            ctx.fill();
-            // Cabeza
-            ctx.beginPath();
-            ctx.arc(-98, -26, 7.5, 0, Math.PI * 2);
-            ctx.fill();
-            // Gorro de Santa con pompón hacia atrás
-            ctx.beginPath();
-            ctx.moveTo(-105, -28);
-            ctx.quadraticCurveTo(-100, -40, -91, -30);
-            ctx.quadraticCurveTo(-105, -38, -116, -30);
-            ctx.closePath();
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(-118, -29, 3, 0, Math.PI * 2);
-            ctx.fill();
-            // Brazo extendido sosteniendo las riendas
-            ctx.beginPath();
-            ctx.moveTo(-94, -14);
-            ctx.lineTo(-76, -12);
-            ctx.lineWidth = 4.5;
-            ctx.stroke();
-
-            // 2. Riendas conectando a Santa con los renos
-            ctx.beginPath();
-            ctx.moveTo(-76, -12);
-            ctx.quadraticCurveTo(-20, -2, 35, -10);
-            ctx.moveTo(-76, -12);
-            ctx.quadraticCurveTo(30, 2, 135, -12);
-            ctx.lineWidth = 1.4;
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-            ctx.stroke();
-
-            // 3. Dos parejas de renos galopando hacia la derecha
-            const reindeerOffsets = [
-                { rx: 35, ry: -4, phaseOffset: 0 },
-                { rx: 135, ry: -8, phaseOffset: 1.4 }
-            ];
-
-            reindeerOffsets.forEach(r => {
-                const gallop = Math.sin(wavePhase * 2.2 + r.phaseOffset);
-                ctx.save();
-                ctx.translate(r.rx, r.ry + gallop * 2.5);
-
-                // Cuerpo del reno
-                ctx.beginPath();
-                ctx.ellipse(0, 0, 16, 7.5, -0.12, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Colita
-                ctx.beginPath();
-                ctx.arc(-16, -3, 2.5, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Cuello y cabeza
-                ctx.beginPath();
-                ctx.moveTo(11, -3);
-                ctx.lineTo(20, -16);
-                ctx.lineTo(25, -15);
-                ctx.lineTo(16, 1);
-                ctx.closePath();
-                ctx.fill();
-
-                // Hocico
-                ctx.beginPath();
-                ctx.ellipse(24, -16, 6.5, 3.8, 0.1, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Cornamenta (astas blancas)
-                ctx.beginPath();
-                ctx.moveTo(19, -19);
-                ctx.lineTo(15, -30);
-                ctx.moveTo(17, -24);
-                ctx.lineTo(21, -28);
-                ctx.moveTo(16, -27);
-                ctx.lineTo(11, -29);
-                ctx.lineWidth = 1.8;
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-                ctx.stroke();
-
-                // Patas delanteras y traseras en movimiento
-                ctx.lineWidth = 2.6;
-                // Pata delantera 1
-                ctx.beginPath();
-                ctx.moveTo(11, 4);
-                ctx.lineTo(18 + gallop * 5, 14);
-                ctx.lineTo(23 + gallop * 6, 19);
-                ctx.stroke();
-                // Pata delantera 2
-                ctx.beginPath();
-                ctx.moveTo(9, 5);
-                ctx.lineTo(12 - gallop * 4, 16);
-                ctx.stroke();
-                // Pata trasera 1
-                ctx.beginPath();
-                ctx.moveTo(-11, 4);
-                ctx.lineTo(-19 - gallop * 5, 15);
-                ctx.lineTo(-24 - gallop * 6, 19);
-                ctx.stroke();
-                // Pata trasera 2
-                ctx.beginPath();
-                ctx.moveTo(-9, 5);
-                ctx.lineTo(-13 + gallop * 4, 16);
-                ctx.stroke();
-
-                ctx.restore();
-            });
-
-            ctx.restore();
-        }
-
-        function resizeCanvas() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-            initParticles();
-        }
-
-        function initParticles() {
-            // Copos de nieve suaves
-            const snowCount = Math.min(110, Math.floor((width * height) / 12000));
-            snowflakes = Array.from({ length: snowCount }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                radius: Math.random() * 2.8 + 0.8,
-                speedY: Math.random() * 0.8 + 0.3,
-                speedX: Math.random() * 0.5 - 0.25,
-                opacity: Math.random() * 0.65 + 0.25,
-                wobble: Math.random() * Math.PI * 2
-            }));
-
-            // Luces navideñas desenfocadas (bokeh dorado y rosa cálido)
-            const bokehColors = [
-                'rgba(243, 208, 138, 0.12)', // Dorado cálido
-                'rgba(255, 183, 197, 0.09)', // Rosa suave
-                'rgba(255, 223, 150, 0.10)', // Ámbar luz de vela
-                'rgba(220, 90, 110, 0.08)'   // Rojo terciopelo sutil
-            ];
-            const bokehCount = width < 640 ? 12 : 20;
-            bokehLights = Array.from({ length: bokehCount }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                radius: Math.random() * 45 + 20,
-                color: bokehColors[Math.floor(Math.random() * bokehColors.length)],
-                vx: (Math.random() - 0.5) * 0.25,
-                vy: (Math.random() - 0.5) * 0.25,
-                pulsePhase: Math.random() * Math.PI * 2
-            }));
-
-            // Estrellas centelleantes en la parte superior
-            const starCount = width < 640 ? 30 : 55;
-            stars = Array.from({ length: starCount }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * (height * 0.65),
-                radius: Math.random() * 1.4 + 0.4,
-                twinkleSpeed: Math.random() * 0.03 + 0.01,
-                phase: Math.random() * Math.PI * 2
-            }));
-        }
-
-        function animateBackground() {
-            ctx.clearRect(0, 0, width, height);
-
-            // 1. Dibujar estrellas centelleantes
-            stars.forEach(star => {
-                star.phase += star.twinkleSpeed;
-                const alpha = 0.25 + Math.abs(Math.sin(star.phase)) * 0.75;
-                ctx.beginPath();
-                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 248, 225, ${alpha})`;
-                ctx.fill();
-            });
-
-            // 2. Dibujar luces bokeh navideñas desenfocadas
-            bokehLights.forEach(light => {
-                light.x += light.vx;
-                light.y += light.vy;
-                light.pulsePhase += 0.015;
-
-                if (light.x < -light.radius) light.x = width + light.radius;
-                if (light.x > width + light.radius) light.x = -light.radius;
-                if (light.y < -light.radius) light.y = height + light.radius;
-                if (light.y > height + light.radius) light.y = -light.radius;
-
-                const currentRadius = light.radius + Math.sin(light.pulsePhase) * 5;
-                const gradient = ctx.createRadialGradient(
-                    light.x, light.y, 0,
-                    light.x, light.y, currentRadius
-                );
-                gradient.addColorStop(0, light.color);
-                gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-                ctx.beginPath();
-                ctx.arc(light.x, light.y, currentRadius, 0, Math.PI * 2);
-                ctx.fillStyle = gradient;
-                ctx.fill();
-            });
-
-            // 3. Dibujar copos de nieve cayendo suavemente
-            snowflakes.forEach(flake => {
-                flake.wobble += 0.02;
-                flake.y += flake.speedY;
-                flake.x += flake.speedX + Math.sin(flake.wobble) * 0.3;
-
-                if (flake.y > height) {
-                    flake.y = -5;
-                    flake.x = Math.random() * width;
+            class SoftChristmasPiano {
+                constructor() {
+                    this.ctx = null;
+                    this.isPlaying = false;
+                    this.timerId = null;
+                    this.noteIndex = 0;
+                    const N = { C3: 130.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, C4: 261.63, D4: 293.66, F4: 349.23, A4: 440.00, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46 };
+                    this.song = [
+                        { m: [N.C5], b: [N.F3, N.A3], d: 1.05 }, { m: [N.D5], b: [N.C4], d: 0.35 }, { m: [N.C5], b: [N.A3], d: 0.70 }, { m: [N.A4], b: [N.F3, N.C4], d: 2.10 },
+                        { m: [N.C5], b: [N.F3, N.A3], d: 1.05 }, { m: [N.D5], b: [N.C4], d: 0.35 }, { m: [N.C5], b: [N.A3], d: 0.70 }, { m: [N.A4], b: [N.F3, N.C4], d: 2.10 },
+                        { m: [N.F4], b: [N.F3, N.A3, N.C4], d: 3.20 }
+                    ];
                 }
-                if (flake.x > width) flake.x = 0;
-                if (flake.x < 0) flake.x = width;
-
-                ctx.beginPath();
-                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
-                ctx.fill();
-            });
-
-            // 4. Dibujar la silueta blanca de Santa Claus y sus renos cuando esté cruzando
-            if (santaSleigh.active) {
-                santaSleigh.x += santaSleigh.speed;
-                santaSleigh.wavePhase += 0.045;
-                drawWhiteSantaAndReindeer(
-                    ctx,
-                    santaSleigh.x,
-                    santaSleigh.y,
-                    santaSleigh.scale,
-                    santaSleigh.wavePhase
-                );
-
-                // Cuando termina de cruzar la pantalla, programar su próxima aparición
-                if (santaSleigh.x > width + 260 * santaSleigh.scale) {
-                    santaSleigh.active = false;
-                    scheduleNextSantaPass(22000);
+                initContext() {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return;
+                        this.ctx = new AudioCtx();
+                        this.masterGain = this.ctx.createGain();
+                        this.masterGain.gain.value = 0.25;
+                        this.masterGain.connect(this.ctx.destination);
+                    }
+                    if (this.ctx.state === 'suspended') this.ctx.resume();
+                }
+                playNote(freq, duration, volume) {
+                    if (!this.ctx || !this.isPlaying) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(volume, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(duration * 1.3, 1.0));
+                    osc.connect(gain);
+                    gain.connect(this.masterGain);
+                    osc.start(now);
+                    osc.stop(now + Math.max(duration * 1.3, 1.0) + 0.1);
+                }
+                scheduleNext() {
+                    if (!this.isPlaying) return;
+                    const step = this.song[this.noteIndex];
+                    step.m.forEach(f => this.playNote(f, step.d, 0.25));
+                    step.b.forEach(f => this.playNote(f, step.d * 1.2, 0.12));
+                    this.noteIndex = (this.noteIndex + 1) % this.song.length;
+                    this.timerId = setTimeout(() => this.scheduleNext(), step.d * 1000);
+                }
+                start() {
+                    this.initContext();
+                    if (this.ctx && this.ctx.state === 'running' && !this.isPlaying) {
+                        this.isPlaying = true;
+                        this.scheduleNext();
+                        const hint = document.getElementById('audioHint');
+                        if (hint) hint.style.opacity = '0';
+                    }
+                }
+                stop() {
+                    this.isPlaying = false;
+                    if (this.timerId) clearTimeout(this.timerId);
                 }
             }
 
-            requestAnimationFrame(animateBackground);
-        }
+            const piano = new SoftChristmasPiano();
+            const bgMusic = document.getElementById('bgMusic');
+            let enteredExperience = false;
+            let countdownMusicStarted = false;
 
-        window.addEventListener('resize', resizeCanvas);
-        window.onload = function () {
-            resizeCanvas();
-            animateBackground();
-            unlockAndPlayBackgroundMusic();
-            // Primera aparición de Santa a los 4 segundos de abrir la página
-            scheduleNextSantaPass(4000);
-        };
+            function startCountdownMusic() {
+                if (enteredExperience || countdownMusicStarted) return;
+                countdownMusicStarted = true;
+                piano.start();
+            }
+
+            ['click', 'touchstart', 'keydown'].forEach(evt => {
+                window.addEventListener(evt, startCountdownMusic, { once: true, passive: true });
+            });
+
+            async function playEntrarTrack() {
+                if (!bgMusic) return;
+                try {
+                    bgMusic.currentTime = 0;
+                    bgMusic.volume = 0.85;
+                    await bgMusic.play();
+                } catch (err) {
+                    console.warn('No se pudo reproducir snow flower.mp3:', err);
+                    const hint = document.getElementById('audioHint');
+                    if (hint) {
+                        hint.textContent = '🎵 Asegúrate de que snow flower.mp3 esté junto al HTML (o toca para reintentar)';
+                        hint.style.opacity = '1';
+                    }
+                }
+            }
+
+            enterButton.addEventListener('click', function () {
+                enteredExperience = true;
+                piano.stop();
+                playEntrarTrack();
+                enterScreen.classList.add('is-faded');
+                setTimeout(function () {
+                    enterScreen.classList.add('is-hidden');
+                    greetingScreen.classList.remove('is-hidden');
+                    setTimeout(function () { greetingScreen.classList.remove('is-faded'); }, 30);
+
+                    setTimeout(function () {
+                        greetingScreen.classList.add('is-faded');
+                        useSparklesInsteadOfSnow = true;
+                        document.body.classList.add('sparkle-mode');
+                        ambientGlow.classList.remove('bg-amber-500/10');
+                        ambientGlow.classList.add('bg-rose-400/15');
+
+                        setTimeout(function () {
+                            greetingScreen.classList.add('is-hidden');
+                            actualizacionesContainer.classList.remove('is-hidden');
+                            setTimeout(function () {
+                                actualizacionesContainer.classList.remove('is-faded');
+                                triggerBlurRevealsInView();
+                            }, 30);
+                        }, 750);
+                    }, DURACION_SALUDO_MS);
+                }, 500);
+            });
+
+            const audioHintEl = document.getElementById('audioHint');
+            if (audioHintEl) {
+                audioHintEl.addEventListener('click', function () {
+                    if (!enteredExperience) {
+                        startCountdownMusic();
+                        return;
+                    }
+                    if (!bgMusic) return;
+                    if (bgMusic.paused) {
+                        playEntrarTrack();
+                    } else {
+                        bgMusic.pause();
+                    }
+                });
+            }
+
+            const nowInitial = new Date();
+            let targetYear = nowInitial.getFullYear();
+            if (nowInitial.getMonth() === 11 && nowInitial.getDate() > 25) targetYear += 1;
+            const START_DATE = new Date(targetYear + '-12-12T00:00:00').getTime();
+            const TARGET_DATE = new Date(targetYear + '-12-25T00:00:00').getTime();
+
+            function tickReal() {
+                const now = Date.now();
+                const distance = TARGET_DATE - now;
+                const pct = Math.min(100, Math.max(0, ((now - START_DATE) / (TARGET_DATE - START_DATE)) * 100));
+                progressBar.style.width = pct.toFixed(1) + '%';
+                progressPercent.textContent = Math.floor(pct) + '%';
+
+                if (distance <= 0) {
+                    daysEl.textContent = hoursEl.textContent = minutesEl.textContent = secondsEl.textContent = '00';
+                    showEnterOnlyScreen();
+                    return;
+                }
+
+                daysEl.textContent = String(Math.floor(distance / 86400000)).padStart(2, '0');
+                hoursEl.textContent = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
+                minutesEl.textContent = String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
+                secondsEl.textContent = String(Math.floor((distance % 60000) / 1000)).padStart(2, '0');
+            }
+            tickReal();
+            countdownTimer = setInterval(tickReal, 1000);
+
+            const canvas = document.getElementById('winterCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+            const flakes = Array.from({ length: 85 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.5 + 0.8,
+                vy: Math.random() * 0.8 + 0.3,
+                vx: Math.random() * 0.5 - 0.25,
+                o: Math.random() * 0.65 + 0.25
+            }));
+
+            window.addEventListener('resize', function () {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            function loopCanvas() {
+                ctx.clearRect(0, 0, width, height);
+                flakes.forEach(f => {
+                    f.y += useSparklesInsteadOfSnow ? -f.vy * 0.5 : f.vy;
+                    f.x += f.vx;
+                    if (f.y > height) f.y = -5;
+                    if (f.y < -5) f.y = height;
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = useSparklesInsteadOfSnow ? `rgba(243, 208, 138, ${f.o})` : `rgba(255, 255, 255, ${f.o})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(loopCanvas);
+            }
+            loopCanvas();
+        })();
     </script>
 </body>
 </html>
